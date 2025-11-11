@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Αυτισμός – ΔΕΠ‑Υ – Χαρισματικότητα: Διαδραστικό διάγραμμα</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --a: #f6e05e;  /* A */
+      --d: #60a5fa;  /* D */
+      --x: #f59e9e;  /* X */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1117;
+        --card: #171923;
+        --text: #ecf1f9;
+        --muted: #a1a8b5;
+        --border: #262a37;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.7); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 18px; }
+    .title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .title img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; border:1px solid var(--border); background:#fff; }
+    h1 { margin: 0; font-size: clamp(1.2rem, 2vw + 1rem, 2rem); }
+    .sub { color: var(--muted); margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 920px) { .grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: 0 10px 22px rgba(0,0,0,.04); }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top: 8px; }
+    .btn { border:1px solid var(--border); background:#fff; padding:8px 10px; border-radius: 10px; cursor:pointer; }
+    .btn[disabled] { opacity: .6; cursor: not-allowed; }
+    .legend { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
+    .chip { display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius: 999px; border:1px dashed var(--border); font-size:.9rem; }
+    .dot { width:12px; height:12px; border-radius:999px; display:inline-block; }
+    .dot.a { background: var(--a); } .dot.d { background: var(--d); } .dot.x { background: var(--x); }
+    .svgwrap { display:flex; justify-content:center; align-items:center; overflow: visible; }
+    svg { display:block; width: 100%; height: auto; max-width: 900px; }
+    .note { color: var(--muted); font-size: .92rem; }
+    ul { margin: 8px 0 4px 20px; } li { margin: 6px 0; }
+    .sel { font-weight: 700; }
+    .small { color: var(--muted); font-size:.9rem; }
+    footer { color: var(--muted); margin-top: 10px; font-size: .9rem; }
+    a.jump { text-decoration: none; border:1px solid var(--border); padding:6px 10px; border-radius: 10px; background:#fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <img src="greek logo.png" alt="logo">
+        <h1>Χαρακτηριστικά Αυτισμού – ΔΕΠ‑Υ – Χαρισματικότητας</h1>
+      </div>
+      <div class="sub">Διαδραστικό διάγραμμα τύπου Venn.
+        <span class="small">Τα επικαλυπτόμενα πεδία είναι κοινά χαρακτηριστικά. Επιλέξτε ανάλογα.</span>
+      </div>
+      <div style="margin-top:8px">
+        <a class="jump" href="#bibliography">Μετάβαση στη Βιβλιογραφία</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card">
+      <div class="svgwrap">
+        <!-- Enlarged viewBox so nothing is clipped even on small screens. -->
+        <svg id="venn" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.12" />
+            </filter>
+          </defs>
+          <g filter="url(#shadow)">
+            <!-- positions chosen to stay fully inside the viewBox -->
+            <circle id="cA" cx="330" cy="320" r="200" fill="var(--a)" fill-opacity="0.55" stroke="var(--a)" stroke-opacity="0.9" stroke-width="2"></circle>
+            <circle id="cD" cx="570" cy="320" r="200" fill="var(--d)" fill-opacity="0.55" stroke="var(--d)" stroke-opacity="0.9" stroke-width="2"></circle>
+            <circle id="cX" cx="450" cy="200" r="200" fill="var(--x)" fill-opacity="0.55" stroke="var(--x)" stroke-opacity="0.9" stroke-width="2"></circle>
+          </g>
+          <g font-family="system-ui, -apple-system, Segoe UI, Roboto" font-size="18" font-weight="700" fill="#111">
+            <text x="230" y="530">Αυτισμός (Α)</text>
+            <text x="635" y="530">ΔΕΠ‑Υ (Δ)</text>
+            <text x="450" y="60" text-anchor="middle">Χαρισματικότητα (Χ)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <button id="clear" class="btn" title="Καθαρισμός επιλογής">Καθαρισμός</button>
+        <select id="preset" class="btn">
+          <option value="">— Επιλογή τμήματος —</option>
+          <option value="A">Μόνο Α (Αυτισμός)</option>
+          <option value="D">Μόνο Δ (ΔΕΠ‑Υ)</option>
+          <option value="X">Μόνο Χ (Χαρισματικότητα)</option>
+          <option value="A+D">Α + Δ (επικάλυψη)</option>
+          <option value="A+X">Α + Χ (επικάλυψη)</option>
+          <option value="D+X">Δ + Χ (επικάλυψη)</option>
+          <option value="A+D+X">Α + Δ + Χ (κοινά και των τριών)</option>
+        </select>
+      </div>
+
+      <div class="legend">
+        <span class="chip"><span class="dot a"></span> Αυτισμός</span>
+        <span class="chip"><span class="dot d"></span> ΔΕΠ‑Υ</span>
+        <span class="chip"><span class="dot x"></span> Χαρισματικότητα</span>
+      </div>
+
+      <h3 id="heading" style="margin:14px 0 6px;">Επέλεξες: <span class="sel">—</span></h3>
+      <ul id="list"></ul>
+      <div class="small">Σημείωση: Πρόκειται για συχνά χαρακτηριστικά. Δεν αποτελούν διαγνωστικά κριτήρια.</div>
+    </section>
+
+    <aside class="card">
+      <h3 style="margin-top:0">Λεξιλόγιο</h3>
+      <ul>
+        <li><strong>ΔΕΠ‑Υ</strong>: Διαταραχή Ελλειμματικής Προσοχής/Υπερκινητικότητας.</li>
+        <li><strong>stimming</strong>: αυτοδιεγερτικές/επαναλαμβανόμενες κινήσεις ή ήχοι για ρύθμιση αισθητηριακού/συναισθηματικού φορτίου.</li>
+        <li><strong>εσωτεραισθησία (interoception)</strong>: αντίληψη εσωτερικών σημάτων του σώματος (π.χ. πείνα, καρδιακός ρυθμός).</li>
+        <li><strong>αλεξιθυμία</strong>: δυσκολία αναγνώρισης και ονομασίας συναισθημάτων.</li>
+        <li><strong>RSD</strong>: <em>Rejection Sensitive Dysphoria</em>, έντονη δυσφορία στην εμπειρία απόρριψης.</li>
+        <li><strong>εκτελεστικές λειτουργίες</strong>: μνήμη εργασίας, αναστολή παρορμήσεων, σχεδιασμός κ.ά.</li>
+      </ul>
+      <footer><strong>© 2025 • Ελληνική απόδοση και σχεδιασμός διαγράμματος Παναγιώτης Δόμβρος, Εκπαιδευτικός, Διευθυντής 1ου Γυμνασίου Πυλαίας.</strong></footer>
+    </aside>
+
+    <section class="card" id="bibliography">
+      <h2 style="margin-top:0">Ενδεικτική Βιβλιογραφία (Select Bibliography)</h2>
+      <p class="small">Σύντομη επιλογή πηγών για περαιτέρω μελέτη· εκπαιδευτική χρήση.</p>
+      <h3>Διαγνωστικά/Κατευθυντήριες γραμμές</h3>
+      <ul>
+        <li>American Psychiatric Association (2022). <em>DSM‑5‑TR: Diagnostic and Statistical Manual of Mental Disorders</em>.</li>
+        <li>World Health Organization (2019). <em>ICD‑11: International Classification of Diseases</em>.</li>
+        <li>National Institute for Health and Care Excellence (NICE) (2018, updates). <em>Attention deficit hyperactivity disorder: diagnosis and management</em>.</li>
+      </ul>
+      <h3>Αυτισμός</h3>
+      <ul>
+        <li>Attwood, T. (2007). <em>The Complete Guide to Asperger’s Syndrome</em>. Jessica Kingsley.</li>
+        <li>Happé, F., &amp; Frith, U. (2020). <em>Autism: A Very Short Introduction</em>. Oxford University Press.</li>
+      </ul>
+      <h3>ΔΕΠ‑Υ</h3>
+      <ul>
+        <li>Brown, T. E. (2013). <em>Attention Deficit Disorder: The Unfocused Mind in Children and Adults</em>. Yale University Press.</li>
+        <li>Safren, S. A., Sprich, S., Perlman, C., &amp; Otto, M. W. (2017). <em>Mastering Your Adult ADHD</em>. Oxford University Press.</li>
+      </ul>
+      <h3>Χαρισματικότητα</h3>
+      <ul>
+        <li>Silverman, L. K. (2013). <em>Giftedness 101</em>. Springer.</li>
+        <li>Webb, J. T., Amend, E. R., et al. (2016). <em>Misdiagnosis and Dual Diagnoses of Gifted Children and Adults</em>. Great Potential Press.</li>
+      </ul>
+      <h3>Εκτελεστικές λειτουργίες και μάθηση</h3>
+      <ul>
+        <li>Dawson, P., &amp; Guare, R. (2018). <em>Executive Skills in Children and Adolescents</em>. Guilford.</li>
+        <li>Fox, E., &amp; Rutter, M. (2018). <em>Introduction to Cognitive Neuroscience</em>. Routledge.</li>
+      </ul>
+      <p class="small">Ο αρχικός οπτικός σχεδιασμός του διαγράμματος αντλεί έμπνευση από την απεικόνιση της Katy Higgins Lee (Tending Paths).</p>
+    </section>
+  </main>
+
+  <script>
+    // Δεδομένα χαρακτηριστικών ανά τμήμα
+    const DATA = {
+      "A": [
+        "Ανάγκη για ρουτίνα, τάξη και/ή ξεκάθαρες προσδοκίες (ιδίως υπό στρες)",
+        "Επηρεασμένες κινητικές δεξιότητες",
+        "Καταπραΰνεται/διεγείρεται μέσω επαναλαμβανόμενων συμπεριφορών, κινήσεων, ήχων, σκέψεων (stimming)",
+        "Προτίμηση για διαπροσωπική σύνδεση μέσω κοινών ενδιαφερόντων",
+        "Τάση να υπερ‑εστιάζει σε λίγα ενδιαφέροντα για παρατεταμένο διάστημα",
+        "Αναγνώριση προτύπων",
+        "Προτίμηση για άμεση/κυριολεκτική επικοινωνία",
+        "Τάση προς συγκεκριμένη/κυριολεκτική σκέψη και δυσκολία με την αφηρημένη σκέψη",
+        "Διαφορές στη λεκτική και μη λεκτική επικοινωνία και στις κοινωνικές αλληλεπιδράσεις",
+        "Υπερ‑ ή υπο‑ευαισθησία σε αισθητηριακές πληροφορίες"
+      ],
+      "D": [
+        "Δυσκολία στις μεταβάσεις λόγω δυσκολίας εναλλαγής εστίασης",
+        "Κοινωνικές αλληλεπιδράσεις επηρεασμένες από τον έλεγχο παρορμήσεων και τις διαφορές προσοχής",
+        "Επηρεασμένη εργαζόμενη μνήμη",
+        "Ανάγκη/έλξη για καινοτομία και νεωτερισμό",
+        "Διαφορές στη ρύθμιση της προσοχής (υπερ‑εστίαση όταν υπάρχει ενδιαφέρον και δυσκολία συγκέντρωσης όταν δεν υπάρχει)",
+        "Τάση για υπερ‑εστίαση σε ευρύ φάσμα ενδιαφερόντων",
+        "Ανάγκη για κίνηση ή «νευρικές» κινήσεις/stimming για υποβοήθηση της συγκέντρωσης",
+        "Ικανότητα ταχείας αντίδρασης σε κρίσιμες/επείγουσες καταστάσεις",
+        "Δυσφορία ευαισθησίας στην απόρριψη (RSD)"
+      ],
+      "X": [
+        "Τάση προς αφηρημένη σκέψη",
+        "Ταχεία κατανόηση και/ή «άλματα» στη σκέψη",
+        "Ευρύ φάσμα ενδιαφερόντων",
+        "Πρώιμη συναισθηματική επίγνωση",
+        "Γοητεία/έλξη από τη θεωρία",
+        "Πρώιμος και διαρκής προβληματισμός για υπαρξιακά ζητήματα",
+        "Επίγνωση και ανάγκη για πολυπλοκότητα",
+        "Τάση να κάνει συνδέσεις μεταξύ διαφορετικών πεδίων",
+        "Τάση να προβλέπει συνέπειες και να προλαμβάνει προβλήματα",
+        "Ανάγκη για πνευματική διέγερση/νοητικές προκλήσεις"
+      ],
+      "A+D+X": [
+        "Συναισθηματική ευαισθησία",
+        "Αισθητηριακές διαφορές",
+        "Κινητοποίηση από ενδιαφέροντα",
+        "Ασύγχρονη ανάπτυξη",
+        "Μοναδικοί τρόποι μάθησης",
+        "Έντονη περιέργεια",
+        "Δυσκολίες στις εκτελεστικές λειτουργίες",
+        "Δημιουργική/αποκλίνουσα σκέψη (divergent)"
+      ],
+      "A+D": [
+        "Stimming (αυτοδιεγερτικές συμπεριφορές)",
+        "Διαφορές στην εσωτεραισθησία (interoception)",
+        "Διαφορές στον έλεγχο παρορμήσεων",
+        "Επηρεασμένη ταχύτητα επεξεργασίας",
+        "Διαφορετική αντίληψη του χρόνου",
+        "Άτυπες κοινωνικές αλληλεπιδράσεις",
+        "Υπερκινητικότητα (σωματική και/ή νοητική)",
+        "Αλεξιθυμία (δυσκολία αναγνώρισης και ονομασίας συναισθημάτων)"
+      ],
+      "D+X": [
+        "Εύκολη πλήξη",
+        "Σκέψη μέσω μεταφοράς και συμβόλου",
+        "Μη γραμμικός τρόπος μάθησης"
+      ],
+      "A+X": [
+        "Ικανότητα εντοπισμού λεπτομερειών",
+        "Ανάγκη για χρόνο σε μοναχικότητα/στοχασμό",
+        "Προτίμηση για λογική και δικαιοσύνη",
+        "Προτίμηση για ακρίβεια στην έκφραση",
+        "Σκέψη σε συστήματα",
+        "Ιδιαίτερα ανεπτυγμένο ηθικό αίσθημα"
+      ]
+    };
+
+    const venn = document.getElementById('venn');
+    const circles = { A: document.getElementById('cA'), D: document.getElementById('cD'), X: document.getElementById('cX') };
+    const selected = { A:false, D:false, X:false };
+    const heading = document.getElementById('heading').querySelector('.sel');
+    const list = document.getElementById('list');
+    const preset = document.getElementById('preset');
+    const clearBtn = document.getElementById('clear');
+
+    function keyFromSelected(sel) {
+      const act = Object.entries(sel).filter(([k,v])=>v).map(([k])=>k).sort();
+      if (act.length === 0) return "";
+      return act.join('+');
+    }
+    function titleForKey(k){
+      switch(k){
+        case "A": return "Μόνο Αυτισμός (Α)";
+        case "D": return "Μόνο ΔΕΠ‑Υ (Δ)";
+        case "X": return "Μόνο Χαρισματικότητα (Χ)";
+        case "A+D": return "Κοινά: Αυτισμός + ΔΕΠ‑Υ (Α+Δ)";
+        case "D+X": return "Κοινά: ΔΕΠ‑Υ + Χαρισματικότητα (Δ+Χ)";
+        case "A+X": return "Κοινά: Αυτισμός + Χαρισματικότητα (Α+Χ)";
+        case "A+D+X": return "Κοινά και των τριών (Α+Δ+Χ)";
+        default: return "—";
+      }
+    }
+    function render(){
+      for (const [k, c] of Object.entries(circles)){
+        const on = selected[k];
+        c.style.strokeWidth = on ? 4 : 2;
+        c.style.opacity = on ? 1 : .8;
+      }
+      const k = keyFromSelected(selected);
+      heading.textContent = titleForKey(k);
+      list.innerHTML = "";
+      if (!k) return;
+      const items = DATA[k] || [];
+      items.forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        list.appendChild(li);
+      });
+    }
+    function toggle(k){ selected[k] = !selected[k]; render(); }
+    circles.A.addEventListener('click', ()=>toggle('A'));
+    circles.D.addEventListener('click', ()=>toggle('D'));
+    circles.X.addEventListener('click', ()=>toggle('X'));
+    clearBtn.addEventListener('click', ()=>{
+      selected.A = selected.D = selected.X = false;
+      preset.value = "";
+      render();
+    });
+    preset.addEventListener('change', (e)=>{
+      const v = e.target.value;
+      selected.A = selected.D = selected.X = false;
+      if (!v) { render(); return; }
+      v.split('+').forEach(k => selected[k] = true);
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
